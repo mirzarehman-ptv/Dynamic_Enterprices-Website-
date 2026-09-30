@@ -14,8 +14,15 @@ import { PROJECTS } from '@/content/projects';
  * The seamless loop is a duplicated track translated -50% — no JS, no scroll
  * listener — and it parks on hover.
  */
+const HOME_GALLERY_PROJECTS = PROJECTS.filter(
+  (project) =>
+    !["marriott-studio", "emirates-tower", "al-habib-manor", "f7-gallery"].includes(project.id),
+);
+
 export function WorkMarquee() {
-  const track = [...PROJECTS, ...PROJECTS];
+  // Keep the home gallery to projects with an uploaded photo. The full project
+  // list remains unchanged on the Work page.
+  const track = [...HOME_GALLERY_PROJECTS, ...HOME_GALLERY_PROJECTS];
 
   return (
     <section
@@ -59,7 +66,7 @@ export function WorkMarquee() {
 
           <ul className="flex w-max animate-marquee gap-4 px-10 group-hover/marquee:[animation-play-state:paused] motion-reduce:animate-none motion-reduce:overflow-x-auto">
             {track.map((project, i) => {
-              const isClone = i >= PROJECTS.length;
+              const isClone = i >= HOME_GALLERY_PROJECTS.length;
               return (
                 <li
                   key={`${project.id}-${i}`}
