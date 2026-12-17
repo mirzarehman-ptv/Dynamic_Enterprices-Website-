@@ -1,9 +1,12 @@
 'use client';
 
+import { useState } from 'react';
 import Link from 'next/link';
 import { FiArrowUpRight, FiInstagram } from 'react-icons/fi';
 import { NAV_LINKS, SITE, DISCIPLINES } from '@/lib/site';
 import { Reveal } from '@/components/motion/Reveal';
+
+type NewsletterStatus = 'idle' | 'submitting' | 'success' | 'error';
 
 /**
  * Navy close. The site opens dark, spends its life in the light, and closes
@@ -11,6 +14,33 @@ import { Reveal } from '@/components/motion/Reveal';
  */
 export function Footer() {
   const year = new Date().getFullYear();
+  const [newsletterEmail, setNewsletterEmail] = useState('');
+  const [newsletterStatus, setNewsletterStatus] = useState<NewsletterStatus>('idle');
+
+  const handleNewsletterSubmit = async (
+    event: React.FormEvent<HTMLFormElement>,
+  ): Promise<void> => {
+    event.preventDefault();
+    setNewsletterStatus('submitting');
+
+    try {
+      const response = await fetch('/api/newsletter', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: newsletterEmail }),
+      });
+
+      if (!response.ok) {
+        setNewsletterStatus('error');
+        return;
+      }
+
+      setNewsletterStatus('success');
+      setNewsletterEmail('');
+    } catch {
+      setNewsletterStatus('error');
+    }
+  };
 
   return (
     <footer className="relative overflow-hidden bg-navy text-cream">
@@ -38,29 +68,43 @@ export function Footer() {
               {DISCIPLINES.join(' · ')} — one studio, full accountability.
             </p>
 
-            {/* REPLACE: newsletter posts nowhere until an endpoint exists. */}
-            <form
-              className="mt-10 flex max-w-md items-center gap-4 border-b border-cream/20 pb-3 focus-within:border-mustard"
-              onSubmit={(event) => event.preventDefault()}
-            >
-              <label htmlFor="newsletter" className="sr-only">
-                Email address
-              </label>
-              <input
-                id="newsletter"
-                type="email"
-                required
-                placeholder="Your email"
-                className="w-full bg-transparent text-body text-cream placeholder:text-cream/35 focus:outline-none"
-              />
-              <button
-                type="submit"
-                aria-label="Subscribe"
-                className="flex h-11 w-11 shrink-0 items-center justify-center text-mustard transition-transform duration-normal ease-expo hover:translate-x-1"
+            {newsletterStatus === 'success' ? (
+              <p className="mt-10 max-w-md text-body text-mustard">
+                Thanks — you&rsquo;re on the list.
+              </p>
+            ) : (
+              <form
+                className="mt-10 flex max-w-md items-center gap-4 border-b border-cream/20 pb-3 focus-within:border-mustard"
+                onSubmit={handleNewsletterSubmit}
               >
-                <FiArrowUpRight size={20} />
-              </button>
-            </form>
+                <label htmlFor="newsletter" className="sr-only">
+                  Email address
+                </label>
+                <input
+                  id="newsletter"
+                  type="email"
+                  required
+                  placeholder="Your email"
+                  value={newsletterEmail}
+                  onChange={(event) => setNewsletterEmail(event.target.value)}
+                  disabled={newsletterStatus === 'submitting'}
+                  className="w-full bg-transparent text-body text-cream placeholder:text-cream/35 focus:outline-none disabled:opacity-50"
+                />
+                <button
+                  type="submit"
+                  aria-label="Subscribe"
+                  disabled={newsletterStatus === 'submitting'}
+                  className="flex h-11 w-11 shrink-0 items-center justify-center text-mustard transition-transform duration-normal ease-expo hover:translate-x-1 disabled:opacity-50"
+                >
+                  <FiArrowUpRight size={20} />
+                </button>
+              </form>
+            )}
+            {newsletterStatus === 'error' && (
+              <p className="mt-3 max-w-md text-[0.6875rem] text-red-400">
+                Could not subscribe — please try again or email us directly.
+              </p>
+            )}
           </Reveal>
 
           <Reveal delay={0.1}>

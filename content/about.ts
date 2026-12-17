@@ -138,7 +138,7 @@ export const MANAGEMENT_TEAM: readonly TeamMember[] = [
   { name: 'Mirza Abdul Rehman', role: 'Chief Executive Officer' },
   { name: 'Haris Khurram', role: 'Director Business Development' },
   { name: 'Ovais Ali', role: 'Director Sales & Marketing' },
-  { name: 'Babar Talib', role: 'Director Operation' },
+  { name: 'Babar Talib', role: 'Director Operations' },
 ] as const;
 
 export const CLIENTS: readonly string[] = [
