@@ -48,13 +48,21 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     // at module load time.
     const resend = new Resend(process.env.RESEND_API_KEY);
 
-    await resend.emails.send({
-      from: `${SITE.name} Website <onboarding@resend.dev>`,
+    const { error: sendError } = await resend.emails.send({
+      from: `${SITE.name} Website <noreply@mail.dynamicenterprises.pk>`,
       to: SITE.email,
       replyTo: email,
       subject: `New contact form submission: ${sanitizeForSubject(name)}`,
       text: `Name: ${name}\nEmail: ${email}\nPhone: ${phone ?? 'Not provided'}\nMessage: ${message}`,
     });
+
+    // The Resend SDK resolves with an `error` field on API failures instead
+    // of throwing, so a failed send must be checked explicitly or it is
+    // silently treated as a success.
+    if (sendError) {
+      console.error('Resend contact email failed:', sendError);
+      return NextResponse.json({ error: 'Failed to send message.' }, { status: 502 });
+    }
   } catch (error: unknown) {
     console.error(
       'Resend contact email failed:',
