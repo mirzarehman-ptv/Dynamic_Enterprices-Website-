@@ -1,7 +1,11 @@
 export const SITE = {
   name: 'Dynamic Enterprises',
   shortName: 'DYNAMIC',
-  url: 'https://www.dynamicenterprises.pk',
+  // Vercel's domain settings redirect www -> apex (pre-existing, not
+  // something this app controls), so the apex is what every visitor and
+  // crawler actually lands on. SITE.url drives every canonical/OG/sitemap
+  // URL below, so it must match that, not the other way around.
+  url: 'https://dynamicenterprises.pk',
   founded: 2017,
   foundedRoman: 'MMXVII',
   city: 'Karachi',
