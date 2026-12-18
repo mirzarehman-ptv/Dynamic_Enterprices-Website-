@@ -67,6 +67,13 @@ export function Hero() {
           <span className="mt-3 block text-[clamp(0.85rem,0.35rem+2.6vw,2.25rem)] font-normal leading-none tracking-[0.32em] text-white/90">
             ENTERPRISES
           </span>
+          {/* sr-only (not just opacity-0, so it stays hidden even under
+              reduced motion above): the wordmark alone repeats the <title>
+              with no other signal, so a crawler/screen-reader-only tail adds
+              the keywords that otherwise only live in <title>/<meta>. */}
+          <span className="sr-only">
+            {' '}— Interior Design, FF&E Supplies, Corporate Films &amp; Uniforms in {SITE.city}, {SITE.country}
+          </span>
         </h1>
 
         <p
