@@ -126,6 +126,8 @@ function DisciplineObject({
             color={PALETTE.label}
             anchorX="center"
             anchorY="top"
+            textAlign="center"
+            maxWidth={1.3}
             fillOpacity={0.75}
           >
             {def.label}
