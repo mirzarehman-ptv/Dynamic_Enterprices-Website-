@@ -53,23 +53,35 @@ export function SplitText({
         return (
           <span key={lineIndex} className="block overflow-hidden pb-[0.06em]">
             <span className="block">
-              {words.map((word, wordIndex) => (
-                <span
-                  key={wordIndex}
-                  className={cn(
-                    'inline-block motion-safe:animate-split-word',
-                    accent && word === accent && 'text-mustard',
-                  )}
-                  style={{
-                    animationDelay: `${
-                      delay + lineIndex * 0.06 + wordIndex * STAGGER.tight
-                    }s`,
-                  }}
-                >
-                  {word}
-                  {wordIndex < words.length - 1 && ' '}
-                </span>
-              ))}
+              {words.flatMap((word, wordIndex) => {
+                // The space must be its OWN text node, as a sibling after
+                // the word's closing </span>, not trailing content inside
+                // it: a space that is the last character inside an
+                // inline-block box sits right at that box's own content
+                // edge, and browsers collapse it away there, so two
+                // adjacent inline-block words render with zero gap between
+                // them (confirmed live: "LET'S" + "CREATE" rendered as
+                // "LET'SCREATE" with 0px measured between the boxes).
+                // A bare " " between two inline-level boxes in normal flow
+                // keeps its full width, so that's where it has to live.
+                const span = (
+                  <span
+                    key={`w-${wordIndex}`}
+                    className={cn(
+                      'inline-block motion-safe:animate-split-word',
+                      accent && word === accent && 'text-mustard',
+                    )}
+                    style={{
+                      animationDelay: `${
+                        delay + lineIndex * 0.06 + wordIndex * STAGGER.tight
+                      }s`,
+                    }}
+                  >
+                    {word}
+                  </span>
+                );
+                return wordIndex < words.length - 1 ? [span, ' '] : [span];
+              })}
             </span>
           </span>
         );
