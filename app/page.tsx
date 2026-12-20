@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Hero } from '@/components/home/Hero';
+import { DisciplinesOrbit } from '@/components/home/DisciplinesOrbit';
 import { ServicesCards } from '@/components/home/ServicesCards';
 import { Stats } from '@/components/home/Stats';
 import { WorkMarquee } from '@/components/home/WorkMarquee';
@@ -39,6 +40,7 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      <DisciplinesOrbit />
       <ServicesCards />
       <Stats />
       <WorkMarquee />
