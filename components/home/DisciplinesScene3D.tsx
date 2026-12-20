@@ -1,7 +1,7 @@
 'use client';
 
 import { Suspense, useRef } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Billboard, Cylinder, Float, RoundedBox, Text, Torus } from '@react-three/drei';
 import * as THREE from 'three';
 
@@ -26,21 +26,28 @@ const PALETTE = {
 
 interface DisciplineDef {
   label: string;
-  position: [number, number, number];
+  /** X as a fraction of the computed safe half-spread, not a world unit —
+   * see Scene(), which turns this into an actual position from the live
+   * viewport size. A fixed world-space X only looks right at the one
+   * aspect ratio it was tuned against: this section's canvas goes from a
+   * wide ~2:1 on desktop to a near-square ~0.9:1 on a phone (same fixed
+   * height, much narrower width), and a vertical-FOV camera's horizontal
+   * reach shrinks with it, so the outer objects clipped off the mobile
+   * frame edge until this was made responsive. */
+  xFraction: number;
+  y: number;
+  z: number;
   color: string;
   floatSpeed: number;
 }
 
-// Kept inside roughly +/-2.2 on X and +/-0.4 on Y so every object stays
-// comfortably on-frame even on a narrow or short viewport — the camera
-// framing below was tuned to this spread, not the other way round. All four
-// colors stay in the cream/mustard family: a navy-toned object on this
-// section's near-black navy background all but disappears.
+// All four colors stay in the cream/mustard family: a navy-toned object on
+// this section's near-black navy background all but disappears.
 const DISCIPLINES: DisciplineDef[] = [
-  { label: 'INTERIOR', position: [-2.2, 0.25, 0], color: PALETTE.cream, floatSpeed: 1.1 },
-  { label: 'SUPPLIES', position: [-0.75, -0.3, 0.4], color: PALETTE.mustardPale, floatSpeed: 1.4 },
-  { label: 'CORPORATE FILMS', position: [0.85, 0.2, -0.25], color: PALETTE.mustard, floatSpeed: 0.9 },
-  { label: 'UNIFORMS', position: [2.2, -0.15, 0.15], color: PALETTE.mustardDark, floatSpeed: 1.2 },
+  { label: 'INTERIOR', xFraction: -1, y: 0.25, z: 0, color: PALETTE.cream, floatSpeed: 1.1 },
+  { label: 'SUPPLIES', xFraction: -0.34, y: -0.3, z: 0.4, color: PALETTE.mustardPale, floatSpeed: 1.4 },
+  { label: 'CORPORATE FILMS', xFraction: 0.39, y: 0.2, z: -0.25, color: PALETTE.mustard, floatSpeed: 0.9 },
+  { label: 'UNIFORMS', xFraction: 1, y: -0.15, z: 0.15, color: PALETTE.mustardDark, floatSpeed: 1.2 },
 ];
 
 function InteriorShape({ color }: { color: string }) {
@@ -94,9 +101,11 @@ const SHAPES = [InteriorShape, SuppliesShape, FilmsShape, UniformsShape];
 
 function DisciplineObject({
   def,
+  position,
   Shape,
 }: {
   def: DisciplineDef;
+  position: [number, number, number];
   Shape: (props: { color: string }) => JSX.Element;
 }) {
   return (
@@ -106,7 +115,7 @@ function DisciplineObject({
       floatIntensity={0.8}
       floatingRange={[-0.12, 0.12]}
     >
-      <group position={def.position}>
+      <group position={position}>
         <Shape color={def.color} />
         {/* Billboard: the label always faces the camera, independent of
             the parent group's sway, so it never turns edge-on and vanishes. */}
@@ -129,6 +138,11 @@ function DisciplineObject({
 
 function Scene() {
   const groupRef = useRef<THREE.Group>(null);
+  // viewport.width/height are the visible scene size in world units at z=0
+  // for the CURRENT canvas aspect ratio — this is what makes the layout
+  // actually responsive, rather than tuned to one screenshot's aspect.
+  const viewport = useThree((state) => state.viewport);
+  const halfSpread = Math.min(viewport.width * 0.36, 2.6);
 
   useFrame((state) => {
     const group = groupRef.current;
@@ -145,7 +159,12 @@ function Scene() {
   return (
     <group ref={groupRef}>
       {DISCIPLINES.map((def, i) => (
-        <DisciplineObject key={def.label} def={def} Shape={SHAPES[i]} />
+        <DisciplineObject
+          key={def.label}
+          def={def}
+          position={[def.xFraction * halfSpread, def.y, def.z]}
+          Shape={SHAPES[i]}
+        />
       ))}
     </group>
   );
