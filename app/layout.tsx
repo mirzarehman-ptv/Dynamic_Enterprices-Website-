@@ -93,20 +93,9 @@ export default function RootLayout({
     },
     description: SITE.description,
     sameAs: ['https://www.instagram.com/dynamicenterprises25'],
-    openingHoursSpecification: {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: [
-        'Monday',
-        'Tuesday',
-        'Wednesday',
-        'Thursday',
-        'Friday',
-        'Saturday',
-        'Sunday',
-      ],
-      opens: '00:00',
-      closes: '23:59',
-    },
+    // No openingHoursSpecification here on purpose: claiming 24/7 hours
+    // Google can't verify is a false signal that erodes local-SEO trust.
+    // Add this back once real studio hours are confirmed (see SEO.md).
   };
 
   const websiteSchema = {

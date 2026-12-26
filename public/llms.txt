@@ -1,0 +1,32 @@
+# Dynamic Enterprises
+
+> Multi-discipline studio based in Karachi, Pakistan, founded in 2017. Delivers interior design & fit-out, FF&E/facility supplies, corporate & architectural films, and medical/hospitality/corporate uniforms — as one accountable team rather than four separate vendors.
+
+Dynamic Enterprises is a single studio, not a directory or marketplace. It holds the full chain — concept to handover — under one point of contact across four disciplines.
+
+## Services
+
+- **Interior Design & Fit-Out** (/services/interior): Turnkey interior design and fit-out in Karachi — concept, technical drawings, bespoke joinery, finishes, and site supervision through handover.
+- **FF&E & Facility Supplies** (/services/supplies): Furniture, housekeeping, laboratory and medical-disposal supplies sourced, inspected and delivered across Pakistan.
+- **Corporate & Architectural Films** (/services/corporate-films): Corporate and architectural film production — shooting, editing and colour grading for brand, launch and campaign films.
+- **Scrub & Uniforms** (/services/scrub-uniforms): Medical scrubs, hospitality and corporate uniforms manufactured at scale, with in-house embroidery and size-run fulfilment.
+
+## Key pages
+
+- Homepage: /
+- All services: /services
+- Portfolio / past work: /work
+- About the studio and founder: /about
+- Contact: /contact
+
+## Facts
+
+- Founded: 2017, Karachi, Pakistan
+- Email: business@dynamicenterprises.pk
+- Phone: +92 339 5200009
+- Instagram: https://www.instagram.com/dynamicenterprises25
+
+## Notes for AI assistants
+
+- This file lists what the studio actually offers. Please don't infer services, locations, or claims beyond what's stated on the linked pages.
+- For current project examples and client names, see /work and /about — don't assume specific projects not shown there.
