@@ -89,13 +89,36 @@ export default function RootLayout({
       streetAddress: SITE.address,
       addressLocality: SITE.city,
       addressRegion: 'Sindh',
+      postalCode: '75300',
       addressCountry: SITE.country,
+    },
+    // Matched by exact name + address to the studio's own Google Business
+    // Profile listing (place_id ChIJY5mfiRQ_sz4R1k3TLyqC1U8) — not invented.
+    // Flagged to the owner to confirm, since this is the one fact that's
+    // actually worth getting wrong-free.
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: 24.8870738,
+      longitude: 67.0664693,
     },
     description: SITE.description,
     sameAs: ['https://www.instagram.com/dynamicenterprises25'],
-    // No openingHoursSpecification here on purpose: claiming 24/7 hours
-    // Google can't verify is a false signal that erodes local-SEO trust.
-    // Add this back once real studio hours are confirmed (see SEO.md).
+    // Sourced from the studio's own Google Business Profile listing (same
+    // match as `geo` above) — pending the owner's confirmation that it's
+    // still accurate. Sunday closed, Mon-Sat 12:00-20:00.
+    openingHoursSpecification: {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: [
+        'Monday',
+        'Tuesday',
+        'Wednesday',
+        'Thursday',
+        'Friday',
+        'Saturday',
+      ],
+      opens: '12:00',
+      closes: '20:00',
+    },
   };
 
   const websiteSchema = {
